@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map function</title>
+</head>
+<body>
+      <h2>Map Function</h2>
+
+      <form>
+        <input type="text" id="numInput" placeholder="Enter a number">
+        <button type="submit" id="btn_map">Add Number</button><br><br>
+        <p id="num_array"></p>
+      </form>
+
+        <h3>Mapped Array (Each element multiplied by 2):</h3>   <p id="mappedOutput"></p>
+        <button id="btn_apply_map">Apply Map Function</button>
+    <script>
+        var numArray = [];
+        const btn_map = document.getElementById('btn_map');
+        const form = document.querySelector('form');
+        form.addEventListener('click', function(event) {
+            event.preventDefault();
+            const input = document.getElementById('numInput').value;
+            numArray = input.split(',').map(Number);
+            document.getElementById('num_array').textContent = 'Number Array: [' + numArray + ']';
+        });
+
+        const btn_apply_map = document.getElementById('btn_apply_map');
+        btn_apply_map.addEventListener('click', function() {
+            let mappedArray = numArray.map(function(num) {
+                return num * 2;
+            });
+            document.getElementById('mappedOutput').textContent = 'Mapped Array: ' + mappedArray;
+        });
+    </script>
+</body>
+</html>

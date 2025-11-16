@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Sorting</title>
+</head>
+<body>
+
+    <h2>Array Sorting : Ascending - Descending Order</h2>
+    <form>
+        <label for="arrayInput">Enter array elements (comma separated):</label><br>
+        <input type="text" id="arrayInput" name="arrayInput" placeholder="e.g. 5,3,8,1,2"> <button type="submit" id="btn1">Create Array</button>
+        <p id="orig_array"></p>
+         
+    </form>
+    <br>
+     <h3>Sorted Array:</h3>  <p id="sortedOutput"></p>
+    <button id="btn_sort"> Sort Array</button>
+   
+    <script>
+        var array = [];
+        const btn1 = document.getElementById('btn1');
+        const form = document.querySelector('form');
+        form.addEventListener('click', function(event) {
+            event.preventDefault();
+            const input = document.getElementById('arrayInput').value;
+            const array = input.split(',').map(Number);
+            
+            document.getElementById('orig_array').textContent = 'Original Array: ' + array;
+        });
+
+        const btn_sort = document.getElementById('btn_sort');
+        btn_sort.addEventListener('click', function() {
+            const input = document.getElementById('arrayInput').value;
+            let array = input.split(',').map(Number);
+            
+            // Sort in ascending order
+            let ascendingArray = [...array].sort((a, b) => a - b);
+            // Sort in descending order
+            let descendingArray = [...array].sort((a, b) => b - a);
+            
+            document.getElementById('sortedOutput').innerHTML = 
+                'Ascending Order: ' + ascendingArray + '<br>' +
+                'Descending Order: ' + descendingArray;
+        });
+            
+    </script>
+    
+</body>
+</html>
